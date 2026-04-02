@@ -14,33 +14,33 @@ const { projectLink, logoLink, name, description, tags = [], loadIssues = false 
 ---
 
 <div class="Card-Container">
+  <div class="Card-Header">
+    <img
+      class="Project-Logo"
+      alt="the framework or language that the project is build upon"
+      src={logoLink}
+      onerror="this.src='/default.png'"
+      width="60"
+      height="60"
+    />
+    <p class="Card-Title">{name}</p>
+  </div>
+  <div class="Card-Body">
+    <div class="Card-Tag">
+      {tags.map((tag) => (
+        <div key={tag}>
+          <p>{tag}</p>
+        </div>
+      ))}
+    </div>
+    <div class="Card-Description">
+      <p>{description}</p>
+    </div>
+    {loadIssues && (
+      <IssueList projectLink={projectLink} projectName={name} />
+    )}
+  </div>
   <a class="Card-Real-Link" href={projectLink} target="_blank">
-    <div class="Card-Header">
-      <img
-        class="Project-Logo"
-        alt="the framework or language that the project is build upon"
-        src={logoLink}
-        onerror="this.src='/default.png'"
-        width="60"
-        height="60"
-      />
-      <p class="Card-Title">{name}</p>
-    </div>
-    <div class="Card-Body">
-      <div class="Card-Tag">
-        {tags.map((tag) => (
-          <div key={tag}>
-            <p>{tag}</p>
-          </div>
-        ))}
-      </div>
-      <div class="Card-Description">
-        <p>{description}</p>
-      </div>
-      {loadIssues && (
-        <IssueList projectLink={projectLink} projectName={name} />
-      )}
-    </div>
     <div class="Card-Link">
       <span>Go to Project</span>
     </div>
